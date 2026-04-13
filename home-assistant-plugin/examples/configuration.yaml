@@ -1,0 +1,36 @@
+# Configuration file for Home Assistant Climate Carbon integration
+
+climate_carbon:
+  # Unique identifier for your home
+  home_id: my_home
+  
+  # URL of the data processing module API
+  data_processor_endpoint: http://localhost:8000
+  
+  # Update interval in seconds (data refresh frequency)
+  update_interval: 300  # 5 minutes
+  
+  # Smart devices in the home
+  devices:
+    - name: "Living Room HVAC"
+      device_id: hvac_living_room
+      device_type: heat_pump
+      capacity_kw: 5.0
+      
+    - name: "Water Heater"
+      device_id: appliance_water_heater
+      device_type: water_heater
+      capacity_liters: 80
+      
+    - name: "Washing Machine"
+      device_id: appliance_washer_1
+      device_type: washing_machine
+      
+    - name: "Dishwasher"
+      device_id: appliance_dishwasher
+      device_type: dishwasher
+      
+    - name: "Solar Panels"
+      device_id: renewable_solar_1
+      device_type: solar_pv
+      capacity_kw: 6.0

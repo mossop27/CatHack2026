@@ -1,0 +1,75 @@
+# ecoinvent LCA Data Mapping
+# Maps device types to ecoinvent dataset identifiers
+
+{
+  "heat_pump": {
+    "description": "Air-source heat pump",
+    "ecoinvent_id": "7635e4d5-9d3a-3b2f-a1c2-4d5f6e7a8b9c",
+    "embodied_carbon_kg": 450,
+    "lifespan_years": 15,
+    "efficiency_hspf": 8.5
+  },
+  "furnace": {
+    "description": "Natural gas furnace",
+    "ecoinvent_id": "2a4c3d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
+    "embodied_carbon_kg": 200,
+    "lifespan_years": 20,
+    "efficiency_afue": 0.95
+  },
+  "air_conditioner": {
+    "description": "Central air conditioning unit",
+    "ecoinvent_id": "8c9d0e1f-2a3b-4c5d-6e7f-8a9b0c1d2e3f",
+    "embodied_carbon_kg": 350,
+    "lifespan_years": 15,
+    "efficiency_seer": 14.0
+  },
+  "washing_machine": {
+    "description": "Front-load washing machine (Energy Star)",
+    "ecoinvent_id": "3a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+    "embodied_carbon_kg": 80,
+    "lifespan_years": 12,
+    "efficiency_mef": 2.5
+  },
+  "dishwasher": {
+    "description": "Energy Star dishwasher",
+    "ecoinvent_id": "5f6a7b8c-9d0e-1f2a-3b4c-5d6e7f8a9b0c",
+    "embodied_carbon_kg": 60,
+    "lifespan_years": 12,
+    "efficiency_kwh_per_year": 140
+  },
+  "water_heater_electric": {
+    "description": "Electric storage water heater",
+    "ecoinvent_id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "embodied_carbon_kg": 120,
+    "lifespan_years": 12,
+    "efficiency_ef": 0.95
+  },
+  "water_heater_gas": {
+    "description": "Natural gas tankless water heater",
+    "ecoinvent_id": "7b8c9d0e-1f2a-3b4c-5d6e-7f8a9b0c1d2e",
+    "embodied_carbon_kg": 100,
+    "lifespan_years": 20,
+    "efficiency_ef": 0.82
+  },
+  "solar_pv": {
+    "description": "Rooftop solar photovoltaic system",
+    "ecoinvent_id": "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a",
+    "embodied_carbon_kg": 450,
+    "lifespan_years": 25,
+    "efficiency_percent": 18.5
+  },
+  "refrigerator": {
+    "description": "Energy Star refrigerator",
+    "ecoinvent_id": "9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f",
+    "embodied_carbon_kg": 60,
+    "lifespan_years": 12,
+    "efficiency_kwh_per_year": 400
+  },
+  "dryer_electric": {
+    "description": "Electric clothes dryer",
+    "ecoinvent_id": "2e3f4a5b-6c7d-8e9f-0a1b-2c3d4e5f6a7b",
+    "embodied_carbon_kg": 50,
+    "lifespan_years": 12,
+    "efficiency_factor": 0.65
+  }
+}

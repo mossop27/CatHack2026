@@ -1,0 +1,92 @@
+# Data Sources Configuration Template
+# Copy to data_sources.yaml and fill in credentials
+
+# ecoinvent API Configuration
+# Get credentials from https://www.ecoinvent.org/
+ecoinvent:
+  username: ${ECOINVENT_USERNAME}
+  password: ${ECOINVENT_PASSWORD}
+  api_url: https://api.ecoinvent.org/v3.6
+  cache_ttl_hours: 24
+  timeout_seconds: 30
+
+# Public Data APIs
+public_data:
+  # Electricity Maps API - Grid carbon intensity
+  # Get free API key at https://www.electricitymap.org/
+  grid_carbon:
+    api_url: https://api.electricitymap.org/v3
+    api_key: ${GRID_API_KEY}
+    timeout_seconds: 10
+    cache_ttl_minutes: 5
+
+  # OpenWeather API - Weather and renewables
+  # Get free API key at https://openweathermap.org/
+  weather:
+    api_url: https://api.openweathermap.org/data/2.5
+    api_key: ${WEATHER_API_KEY}
+    timeout_seconds: 10
+    cache_ttl_minutes: 30
+
+  # Energy Market Prices (optional)
+  energy_prices:
+    enabled: false
+    api_url: https://api.energyprices.org
+    api_key: ${ENERGY_PRICES_KEY}
+
+# Smart Home Integration
+smart_home:
+  # Home Assistant integration
+  home_assistant:
+    enabled: true
+    base_url: http://localhost:8123
+    access_token: ${HA_TOKEN}
+    poll_interval_seconds: 300
+
+# Storage Configuration
+storage:
+  # SQLite for development
+  type: sqlite
+  path: ./data/app.db
+  
+  # Uncomment for PostgreSQL
+  # type: postgresql
+  # host: localhost
+  # port: 5432
+  # database: catchack2026
+  # user: postgres
+  # password: ${DB_PASSWORD}
+
+# Logging Configuration
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  format: json  # text or json
+  output_file: ./logs/app.log
+  max_size_mb: 100
+  backup_count: 5
+
+# Processing Configuration
+processing:
+  # Batch size for processing devices
+  batch_size: 50
+  
+  # Number of worker threads
+  workers: 4
+  
+  # Cache configuration
+  cache:
+    enabled: true
+    ttl_seconds: 3600
+    max_size_mb: 500
+
+# API Configuration
+api:
+  host: 0.0.0.0
+  port: 8000
+  debug: false
+  workers: 4
+  
+  # Rate limiting
+  rate_limit:
+    requests_per_minute: 100
+    requests_per_hour: 1000

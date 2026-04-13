@@ -1,0 +1,12 @@
+{
+  "domain": "climate_carbon",
+  "name": "Climate Carbon",
+  "codeowners": ["@CatHack2026"],
+  "config_flow": true,
+  "documentation": "https://github.com/CatHack2026/CatHack2026",
+  "issues": "https://github.com/CatHack2026/CatHack2026/issues",
+  "requirements": [
+    "aiohttp>=3.8.0"
+  ],
+  "version": "0.1.0"
+}
