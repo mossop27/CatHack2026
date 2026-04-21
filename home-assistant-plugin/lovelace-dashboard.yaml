@@ -1,0 +1,244 @@
+"""Lovelace dashboard configuration for Climate Carbon UI."""
+
+# Save this content as: /config/lovelace/climate-carbon-dashboard.yaml
+# Or use "Dashboards" UI to create and paste the content manually
+
+# Option 1: Basic Vertical Stack (Simple, Works Immediately)
+# ===========================================================
+# type: vertical-stack
+# cards:
+#   - type: markdown
+#     content: |
+#       # 🌍 Climate Carbon Tracker
+#       Manage your smart home's environmental impact
+#
+#   - type: horizontal-stack
+#     cards:
+#       - type: button
+#         name: "📥 Import CSV"
+#         icon: mdi:upload
+#         tap_action:
+#           action: call-service
+#           service: climate_carbon.import_devices_csv
+#           service_data:
+#             csv_file: /config/devices.csv
+#
+#       - type: button
+#         name: "🔄 Fetch Emissions"
+#         icon: mdi:refresh
+#         tap_action:
+#           action: call-service
+#           service: climate_carbon.fetch_embodied_emissions
+
+
+# Option 2: Complete Dashboard with Stats (Recommended)
+# ======================================================
+type: vertical-stack
+title: Climate Carbon Dashboard
+cards:
+  # Header
+  - type: markdown
+    content: |
+      # 🌍 Climate Carbon Tracker
+      Monitor your smart home's environmental footprint
+
+  # Key Metrics Row
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        entity: sensor.climate_carbon_device_count
+        name: "Total Devices"
+        show_state: true
+        show_icon: true
+        state_color: true
+        icon: mdi:devices
+        color_type: card
+        card_mod:
+          style:
+            card:
+              - background-color: |
+                  {% if states('sensor.climate_carbon_device_count') | int(0) > 0 %}
+                    rgba(76, 175, 80, 0.2)
+                  {% else %}
+                    rgba(158, 158, 158, 0.2)
+                  {% endif %}
+
+      - type: custom:button-card
+        entity: sensor.climate_carbon_total_embodied_carbon
+        name: "Total Embodied CO₂"
+        show_state: true
+        show_unit: true
+        show_icon: true
+        icon: mdi:leaf
+        color_type: card
+        card_mod:
+          style:
+            card:
+              - background-color: rgba(255, 152, 0, 0.2)
+        unit: "kg CO₂ eq"
+
+      - type: custom:button-card
+        entity: sensor.climate_carbon_devices_with_emissions
+        name: "With Data"
+        show_state: true
+        show_icon: true
+        icon: mdi:check-circle
+        color_type: card
+        card_mod:
+          style:
+            card:
+              - background-color: rgba(76, 175, 80, 0.2)
+
+      - type: custom:button-card
+        entity: sensor.climate_carbon_devices_missing_emissions
+        name: "Missing Data"
+        show_state: true
+        show_icon: true
+        icon: mdi:alert-circle
+        color_type: card
+        card_mod:
+          style:
+            card:
+              - background-color: rgba(244, 67, 54, 0.2)
+
+  # Action Buttons
+  - type: markdown
+    content: "## Device Management"
+
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: "📥 Import Devices"
+        icon: mdi:upload
+        tap_action:
+          action: call-service
+          service: climate_carbon.import_devices_csv
+          service_data:
+            csv_file: /config/devices.csv
+
+      - type: button
+        name: "🔄 Fetch Emissions"
+        icon: mdi:refresh
+        tap_action:
+          action: call-service
+          service: climate_carbon.fetch_embodied_emissions
+
+  # Instructions
+  - type: markdown
+    content: |
+      ### How to Use
+
+      **Step 1: Prepare CSV**
+      - Create a file: `/config/devices.csv`
+      - Required columns: name, device_manufacturer, device_purchase_date, device_weight, standby_power, active_power, device_mode, proxy_term
+      - Example:
+        ```csv
+        name,device_manufacturer,device_purchase_date,device_weight,standby_power,active_power,device_mode,proxy_term
+        Living Room Hub,Philips,2023-01-15,0.15,0.5,2.0,Hue Bridge,market for communication router
+        ```
+
+      **Step 2: Import**
+      - Click "📥 Import Devices" button
+      - Check notifications for status
+
+      **Step 3: Fetch**
+      - Click "🔄 Fetch Emissions" button
+      - Wait for API to complete (30s - 2m)
+
+      **Step 4: View Results**
+      - Total CO₂ shown in metrics above
+      - Per-device breakdown available in Home Assistant states
+
+  # Device List (if you want to display all devices)
+  - type: entities
+    title: "Device Summary"
+    state_color: true
+    entities:
+      - sensor.climate_carbon_device_count
+      - sensor.climate_carbon_total_embodied_carbon
+      - sensor.climate_carbon_devices_with_emissions
+      - sensor.climate_carbon_devices_missing_emissions
+
+# ============================================
+# Installation Instructions:
+# ============================================
+#
+# Method 1: Manual Dashboard Creation
+# 1. Go to Home Assistant Dashboard
+# 2. Click the three-dot menu → "Create a new dashboard"
+# 3. Name it "Climate Carbon"
+# 4. Click three-dot menu → "Edit dashboard"
+# 5. Click "Raw configuration editor" (in top right)
+# 6. Delete existing content and paste the YAML above (starting at "type: vertical-stack")
+# 7. Click Save
+#
+# Method 2: Using configuration.yaml
+# 1. Add to configuration.yaml:
+#    lovelace:
+#      resources:
+#        - url: /local/button-card.js
+#          type: module
+#          # Optional: only if using custom:button-card
+#
+# Method 3: File-based Dashboard
+# 1. Create /config/lovelace/climate-carbon.yaml with content above
+# 2. Add to configuration.yaml:
+#    lovelace:
+#      dashboards:
+#        climate_carbon:
+#          mode: yaml
+#          filename: lovelace/climate-carbon.yaml
+#          icon: mdi:leaf
+#          show_in_sidebar: true
+#          title: Climate Carbon
+#
+# ============================================
+# Required Custom Components (Optional):
+# ============================================
+# For enhanced UI with card-mod and button-card:
+#
+# 1. Install HACS (Home Assistant Community Store)
+#    - Settings → Devices & Services → Create Automation → search "HACS"
+#
+# 2. Install custom:button-card
+#    - HACS → Frontend → Search "button-card" → Install
+#    - Restart Home Assistant
+#
+# 3. Install custom:card-mod
+#    - HACS → Frontend → Search "card-mod" → Install
+#    - Restart Home Assistant
+#
+# Without these, use the Basic option above (still fully functional)
+#
+# ============================================
+# Sensor Descriptions:
+# ============================================
+#
+# sensor.climate_carbon_device_count
+#   - Total number of devices imported
+#   - Updates when devices are added via CSV import
+#
+# sensor.climate_carbon_total_embodied_carbon
+#   - Sum of all embodied carbon values (kg CO2 eq)
+#   - Updates when emissions are fetched
+#
+# sensor.climate_carbon_devices_with_emissions
+#   - Count of devices with successful embodied carbon data
+#
+# sensor.climate_carbon_devices_missing_emissions
+#   - Count of devices missing embodied carbon data
+#   - Focus on these to improve your carbon footprint
+#
+# ============================================
+# Button Descriptions:
+# ============================================
+#
+# button.climate_carbon_import_devices_csv
+#   - Imports devices from /config/devices.csv
+#   - Creates device records in Home Assistant
+#
+# button.climate_carbon_fetch_embodied_emissions
+#   - Queries Ecoinvent API for each device
+#   - Populates embodied_carbon field
+#   - Updates sensors automatically
+#

@@ -1,15 +1,121 @@
 # Data Processing Module - CatHack2026
 
-The data processing module is responsible for ingesting, validating, and analyzing data from multiple sources to calculate the carbon footprint of smart homes.
+The data processing module is responsible for calculating embodied and operational carbon footprints for smart home devices using Ecoinvent LCA data.
 
 ## 📋 Overview
 
 This module provides:
-- **Smart Home Inventory Ingestion**: Parse and validate device inventories from smart home systems
-- **ecoinvent Integration**: Query and process lifecycle assessment (LCA) data
-- **Public Data Integration**: Aggregate environmental and climate data from public sources
-- **Carbon Footprint Calculation**: Compute environmental impact metrics
+- **Smart Home Inventory Ingestion**: CSV import for device inventory management
+- **Ecoinvent Integration**: OAuth2 authentication and LCA data queries
+- **Carbon Footprint Calculation**: Compute embodied carbon from device weight and LCA data
 - **Data Validation**: Ensure data quality and consistency
+- **CSV Storage**: Import/export device data with calculated metrics
+
+## 🚀 Quick Start - MVP Usage
+
+### 1. Setup
+
+```bash
+# Navigate to data-processing directory
+cd data-processing
+
+# Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 2. Configure Ecoinvent Credentials
+
+Edit `.env` file with your Ecoinvent OAuth2 credentials:
+```
+ECOINVENT_CLIENT_ID=your-client-id
+ECOINVENT_CLIENT_SECRET=your-client-secret
+```
+
+See [API_KEY_SETUP.md](../docs/API_KEY_SETUP.md) for detailed instructions.
+
+### 3. Prepare Device Data
+
+Create a CSV file with your smart home device inventory. See `example_devices.csv` for the format.
+
+**Required columns:**
+- `name` - Device name
+- `device_manufacturer` - Manufacturer
+- `device_mode` - Model name
+- `device_weight` - Weight in kg
+- `proxy_term` - Ecoinvent activity type (e.g., "market for communication router")
+- `device_purchase_date` - Purchase date (YYYY-MM-DD)
+- `standby_power` - Standby power in watts
+- `active_power` - Active power in watts
+
+**Example CSV:**
+```csv
+name,device_manufacturer,device_mode,device_weight,proxy_term,device_purchase_date,standby_power,active_power
+Smart Hub,Philips,Hue Bridge,0.15,market for communication router,2023-01-15,0.5,2.0
+Smart Thermostat,Nest,Learning Thermostat,0.2,market for thermostat,2022-06-20,1.0,5.0
+```
+
+### 4. Run Calculation
+
+```bash
+# Basic usage
+python main.py --input devices.csv
+
+# Save to specific output file
+python main.py --input devices.csv --output results_with_carbon.csv
+
+# Enable debug logging
+python main.py --input devices.csv --debug
+
+# Clear API cache before calculating
+python main.py --input devices.csv --clear-cache
+
+# Validate CSV without calculating
+python main.py --input devices.csv --validate-only
+```
+
+### 5. View Results
+
+The output CSV will include all input columns plus calculated values:
+- `embodied_carbon` - Total kg CO₂e for the device
+- `co2e_per_kg` - kg CO₂e per kg from Ecoinvent
+
+## 📊 Architecture
+
+```
+┌─────────────────────────────────────────┐
+│      CLI Entry Point (main.py)          │
+├─────────────────────────────────────────┤
+│  ┌─────────────────────────────────────┐│
+│  │  CSV Storage (csv_handler.py)       ││
+│  │  - Load from CSV                    ││
+│  │  - Save to CSV                      ││
+│  └──────────────┬──────────────────────┘│
+│                 │                        │
+│  ┌──────────────▼──────────────────────┐│
+│  │  Device Calculator                   ││
+│  │  - Calculate embodied_carbon         ││
+│  │  - Uses: weight × CO2e/kg            ││
+│  └──────────────┬──────────────────────┘│
+│                 │                        │
+│  ┌──────────────▼──────────────────────┐│
+│  │  Ecoinvent API Client                ││
+│  │  - OAuth2 authentication             ││
+│  │  - Query datasets by activity_type   ││
+│  │  - Get impact indicators             ││
+│  │  - Response caching                  ││
+│  └──────────────┬──────────────────────┘│
+│                 │                        │
+│  ┌──────────────▼──────────────────────┐│
+│  │  Device Data Model                   ││
+│  │  - Data validation                   ││
+│  │  - Field constraints                 ││
+│  └────────────────────────────────────┘│
+└─────────────────────────────────────────┘
+```
 
 ## 🏗️ Project Structure
 
@@ -17,37 +123,38 @@ This module provides:
 data-processing/
 ├── src/
 │   ├── __init__.py
-│   ├── config/                    # Configuration management
+│   ├── config/
+│   │   ├── __init__.py
+│   │   ├── ecoinvent_config.py      # Credentials management
 │   │   └── data_sources.yaml
-│   ├── ingestors/                 # Data ingestion modules
+│   ├── calculators/
 │   │   ├── __init__.py
-│   │   ├── smart_inventory.py
-│   │   ├── ecoinvent.py
-│   │   └── public_data.py
-│   ├── processors/                # Data processing logic
+│   │   ├── ecoinvent_client.py      # ⭐ Ecoinvent API client (OAuth2)
+│   │   └── device_calculator.py     # Device carbon calculator
+│   ├── models/
 │   │   ├── __init__.py
-│   │   ├── validator.py
-│   │   ├── transformer.py
-│   │   └── aggregator.py
-│   ├── calculators/               # Carbon footprint calculations
+│   │   └── device.py                # Device data model with validation
+│   ├── storage/
 │   │   ├── __init__.py
-│   │   ├── device_calculator.py
-│   │   ├── home_calculator.py
-│   │   └── impact_metrics.py
-│   ├── models/                    # Data models and schemas
-│   │   ├── __init__.py
-│   │   ├── device.py
-│   │   ├── inventory.py
-│   │   └── carbon_metrics.py
-│   ├── storage/                   # Data persistence
-│   │   ├── __init__.py
-│   │   └── repository.py
-│   └── api.py                     # Public API for Home Assistant plugin
+│   │   └── csv_handler.py           # CSV import/export
+│   ├── ingestors/                   # (Future: network discovery, etc.)
+│   ├── processors/                  # (Future: data transformation)
+│   └── api.py                       # (Future: Home Assistant API)
 ├── tests/
 │   ├── __init__.py
-│   ├── unit/                      # Unit tests
-│   ├── integration/               # Integration tests
-│   └── fixtures/                  # Test data
+│   ├── unit/                        # Unit tests
+│   ├── integration/                 # Integration tests
+│   └── fixtures/                    # Test data
+├── config/
+│   ├── data_sources.yaml
+│   └── ecoinvent_mapping.json
+├── main.py                          # ⭐ CLI entry point
+├── example_devices.csv              # Example device inventory
+├── requirements.txt                 # Dependencies
+├── requirements-dev.txt             # Dev dependencies
+├── .env                             # Credentials (not in git)
+├── pytest.ini                       # Pytest configuration
+└── README.md                        # This file
 ├── config/
 │   ├── data_sources.yaml
 │   └── ecoinvent_mapping.json

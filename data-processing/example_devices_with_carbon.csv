@@ -1,0 +1,6 @@
+name,device_manufacturer,device_purchase_date,device_weight,standby_power,active_power,device_mode,proxy_term,co2e_per_kg,embodied_carbon
+Smart Hub,Philips,2023-01-15,0.15,0.5,2.0,Hue Bridge,market for communication router,108.04547733160977,16.206821599741467
+Smart Thermostat,Nest,2022-06-20,0.2,1.0,5.0,Learning Thermostat,market for thermostat,0.4210420075724858,0.08420840151449716
+Smart Light Bulb,LIFX,2023-03-10,0.08,0.2,9.0,A19 Bulb,market for light emitting diode lamp,237.5095027213375,19.000760217707
+Smart Plug,TP-Link,2023-07-05,0.05,0.8,15.0,Kasa Smart Plug,market for power outlet,0.37472026507323225,0.018736013253661612
+Smart Speaker,Amazon,2023-02-14,0.16,1.0,4.0,Echo Dot,market for loudspeaker,30.28859664221837,4.846175462754939

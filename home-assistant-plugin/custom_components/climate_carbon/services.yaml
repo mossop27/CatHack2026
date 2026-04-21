@@ -1,0 +1,68 @@
+import_devices_csv:
+  name: Import Devices from CSV
+  description: Import smart home devices from a CSV file
+  fields:
+    csv_file:
+      name: CSV File Path
+      description: "Full path to CSV file (e.g., /config/devices.csv)"
+      required: true
+      example: /config/devices.csv
+      selector:
+        text:
+
+update_device:
+  name: Update Device Properties
+  description: Update device properties such as weight or proxy term
+  fields:
+    device_id:
+      name: Device ID
+      description: Unique identifier for the device
+      required: true
+      example: living_room_hub
+      selector:
+        text:
+    device_weight:
+      name: Device Weight
+      description: "Device weight in kilograms (kg)"
+      required: false
+      example: 0.15
+      selector:
+        number:
+          min: 0.01
+          max: 50
+          step: 0.01
+          unit_of_measurement: kg
+    proxy_term:
+      name: Proxy Term
+      description: "Ecoinvent activity type (e.g., 'market for communication router')"
+      required: false
+      example: market for communication router
+      selector:
+        text:
+    standby_power:
+      name: Standby Power
+      description: "Power consumption in standby mode (watts)"
+      required: false
+      example: 0.5
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 0.1
+          unit_of_measurement: W
+    active_power:
+      name: Active Power
+      description: "Power consumption when actively in use (watts)"
+      required: false
+      example: 2.0
+      selector:
+        number:
+          min: 0
+          max: 1000
+          step: 0.1
+          unit_of_measurement: W
+
+fetch_embodied_emissions:
+  name: Fetch Embodied Emissions
+  description: Query Ecoinvent API and populate embodied carbon for all devices
+  fields: {}

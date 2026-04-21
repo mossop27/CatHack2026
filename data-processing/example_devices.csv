@@ -1,0 +1,6 @@
+name,device_manufacturer,device_mode,device_weight,proxy_term,device_purchase_date,standby_power,active_power
+Smart Hub,Philips,Hue Bridge,0.15,market for communication router,2023-01-15,0.5,2.0
+Smart Thermostat,Nest,Learning Thermostat,0.2,market for thermostat,2022-06-20,1.0,5.0
+Smart Light Bulb,LIFX,A19 Bulb,0.08,market for light emitting diode lamp,2023-03-10,0.2,9.0
+Smart Plug,TP-Link,Kasa Smart Plug,0.05,market for power outlet,2023-07-05,0.8,15.0
+Smart Speaker,Amazon,Echo Dot,0.16,market for loudspeaker,2023-02-14,1.0,4.0

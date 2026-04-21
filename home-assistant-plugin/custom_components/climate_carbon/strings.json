@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Climate Carbon",
+        "description": "Enter your Ecoinvent OAuth2 credentials to get started.\n\n[Get your credentials from Ecoinvent](https://www.ecoinvent.org/)",
+        "data": {
+          "name": "Integration Name",
+          "ecoinvent_client_id": "Ecoinvent Client ID",
+          "ecoinvent_client_secret": "Ecoinvent Client Secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_client_id": "Invalid Client ID. Must be at least 5 characters.",
+      "invalid_client_secret": "Invalid Client Secret. Must be at least 5 characters."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Climate Carbon Options",
+        "description": "Update Climate Carbon settings",
+        "data": {
+          "ecoinvent_client_id": "Ecoinvent Client ID",
+          "ecoinvent_client_secret": "Ecoinvent Client Secret",
+          "cache_ttl_hours": "Cache Time-to-Live (hours)"
+        }
+      }
+    }
+  }
+}
